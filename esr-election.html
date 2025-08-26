@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ESR – Élection en ligne (Département Construction)</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f5f5f5; padding: 20px; }
+    .container { max-width: 700px; margin: auto; background: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+    h1, h2 { text-align: center; color: #333; }
+    .section { margin-bottom: 20px; }
+    label { display: block; margin-top: 10px; }
+    input[type="text"], select { width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #ccc; border-radius: 5px; }
+    button { background: #007bff; color: white; border: none; padding: 12px 20px; border-radius: 5px; cursor: pointer; font-size: 16px; margin-top: 15px; }
+    button:hover { background: #0056b3; }
+    .note { font-size: 0.9em; color: #555; margin-top: 10px; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>ESR – Élection en ligne</h1>
+    <h2>Département de la Construction</h2>
+
+    <div class="section">
+      <label for="name">Votre nom :</label>
+      <input type="text" id="name" placeholder="Entrez votre nom" required>
+
+      <label for="whatsapp">Votre numéro WhatsApp :</label>
+      <input type="text" id="whatsapp" placeholder="+243 ..." required>
+    </div>
+
+    <div class="section">
+      <h3>Votez pour le Directeur Général de la Construction</h3>
+      <select id="directeur">
+        <option value="Ingénieur Ndona Joël">Ingénieur Ndona Joël</option>
+        <option value="Ingénieur Toussaint Enock">Ingénieur Toussaint Enock</option>
+        <option value="Ingénieur Parfait Kukambisa">Ingénieur Parfait Kukambisa</option>
+      </select>
+    </div>
+
+    <div class="section">
+      <h3>Votez pour le Représentant du Service Étude & Conception</h3>
+      <select id="representant">
+        <option value="Ingénieur Achema Tonny">Ingénieur Achema Tonny</option>
+        <option value="Architecte Bawota Bibiane">Architecte Bawota Bibiane</option>
+      </select>
+    </div>
+
+    <button onclick="sendVote()">Envoyer mon vote sur WhatsApp</button>
+
+    <p class="note">Un seul vote est autorisé par appareil.</p>
+  </div>
+
+  <script>
+    function sendVote() {
+      const name = document.getElementById("name").value;
+      const whatsapp = document.getElementById("whatsapp").value;
+      const directeur = document.getElementById("directeur").value;
+      const representant = document.getElementById("representant").value;
+
+      if (!name || !whatsapp) {
+        alert("Veuillez entrer votre nom et numéro WhatsApp.");
+        return;
+      }
+
+      // Numéro organisateur
+      const receiver = "+243834757010";
+
+      const message = `🎯 Vote ESR – Département Construction%0A👤 Nom: ${name}%0A📱 WhatsApp: ${whatsapp}%0A🏗 Directeur Général: ${directeur}%0A📐 Représentant Étude & Conception: ${representant}`;
+
+      const url = `https://wa.me/${receiver}?text=${message}`;
+      window.open(url, "_blank");
+    }
+  </script>
+</body>
+</html>
